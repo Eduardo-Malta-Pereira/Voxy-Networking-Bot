@@ -1,39 +1,68 @@
+<div align="center">
+
 # Voxy Networking Bot
 
-O **Voxy Networking Bot** é o núcleo de automação e gerenciamento do servidor de Minecraft Voxy Networking. Desenvolvido para centralizar as operações de suporte, moderação e interação da comunidade no Discord, o bot garante uma experiência organizada e segura para todos os jogadores.
+**Bot oficial da Voxy Networking para Discord**
 
-## 🚀 Principais Funcionalidades
+*Gerenciamento completo do servidor: sistema de tickets com transcrições HTML, painel de status, regras interativas e boas-vindas automáticas.*
 
-- **Sistema de Tickets**: Automação para suporte ao jogador, permitindo abertura de chamados organizados para a staff.
-- **Gerenciamento de Regras**: Comando e mensagens estruturadas para exibição e aceitação das normas do servidor.
-- **Moderação Avançada**: Ferramentas integradas para manter a integridade da comunidade.
-- **Integração com Servidor**: Status e informações rápidas sobre o ambiente de jogo (Skyblock e modpacks).
+[![discord.js](https://img.shields.io/badge/discord.js-v14-5865F2?logo=discord&logoColor=white)](https://discord.js.org)
+[![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![License](https://img.shields.io/badge/license-ISC-blue.svg)](LICENSE)
 
-## 🛠️ Tecnologias Utilizadas
+</div>
 
-- **Node.js**: Ambiente de execução Javascript.
-- **Discord.js**: Biblioteca para interação com a API do Discord.
-- **JSON**: Utilizado para configurações e armazenamento local de dados.
+---
 
-## ⚙️ Instalação e Configuração
+## Funcionalidades
 
-Como este bot utiliza arquivos de configuração sensíveis (que estão no `.gitignore`), você precisará criá-los manualmente para rodar o projeto localmente.
+| Módulo | Descrição |
+|---|---|
+| **Tickets** | Abertura, gerenciamento e fechamento de tickets via painel de botões |
+| **Transcrições** | Salva o histórico do ticket em HTML com `discord-html-transcripts` |
+| **Painel de status** | Exibe o status do servidor em tempo real |
+| **Regras** | Painel interativo de regras com confirmação por botão |
+| **Boas-vindas** | Mensagem automática ao novo membro entrar no servidor |
 
-1.  **Clonar o repositório:**
-    ```bash
-    git clone https://github.com/Eduardo-Malta-Pereira/Voxy-Networking-Bot.git
-    cd Voxy-Networking-Bot
-    ```
+---
 
-2.  **Instalar dependências:**
-    ```bash
-    npm install
-    ```
+## Estrutura
 
-3.  **Configuração:**
-    Crie um arquivo `config.json` na raiz seguindo o modelo do `config.example.json` e insira o seu Token do Discord.
+```
+src/
+├── commands/utilidade/
+│   ├── painelstatus.js
+│   ├── painelticket.js
+│   └── regras.js
+├── events/
+│   ├── guildMemberAdd.js
+│   ├── interactionCreate.js
+│   └── ready.js
+└── handlers/
+    ├── commandHandler.js
+    └── eventHandler.js
+```
 
-4.  **Iniciar o bot:**
-    ```bash
-    npm start
-    ```
+---
+
+## Configuração
+
+**1. Instale as dependências**
+
+```bash
+npm install
+```
+
+**2. Configure o .env**
+
+```env
+DISCORD_TOKEN=seu_token
+CLIENT_ID=id_do_bot
+GUILD_ID=id_do_servidor
+```
+
+**3. Inicie o bot**
+
+```bash
+node index.js
+```
