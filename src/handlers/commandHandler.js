@@ -1,15 +1,25 @@
-const fs = require('fs');
+const fs = require('node:fs');
+const path = require('node:path');
 const { REST, Routes } = require('discord.js');
+
+const commandsDir = path.join(__dirname, '..', 'commands');
 
 module.exports = async (client) => {
     const commands = [];
-    const commandFolders = fs.readdirSync('./src/commands');
 
-    for (const folder of commandFolders) {
-        const commandFiles = fs.readdirSync(`./src/commands/${folder}`).filter(file => file.endsWith('.js'));
-        for (const file of commandFiles) {
-            const command = require(`../commands/${folder}/${file}`);
-            client.commands.set(command.data.name, command);
+    for (const folder of fs.readdirSync(commandsDir)) {
+        const folderPath = path.join(commandsDir, folder);
+        const files = fs.readdirSync(folderPath).filter(file => file.endsWith('.js'));
+
+        for (const file of files) {
+            const command = require(path.join(folderPath, file));
+            const { name } = command.data;
+
+            if (client.commands.has(name)) {
+                throw new Error(`Comando duplicado "${name}" em ${folder}/${file}.`);
+            }
+
+            client.commands.set(name, command);
             commands.push(command.data.toJSON());
         }
     }
@@ -22,6 +32,6 @@ module.exports = async (client) => {
             { body: commands }
         );
     } catch (error) {
-        console.error(error);
+        console.error('Falha ao registrar os comandos:', error);
     }
 };

@@ -1,14 +1,19 @@
-const fs = require('fs');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const eventsDir = path.join(__dirname, '..', 'events');
 
 module.exports = (client) => {
-    const eventFiles = fs.readdirSync('./src/events').filter(file => file.endsWith('.js'));
+    const files = fs.readdirSync(eventsDir).filter(file => file.endsWith('.js'));
 
-    for (const file of eventFiles) {
-        const event = require(`../events/${file}`);
+    for (const file of files) {
+        const event = require(path.join(eventsDir, file));
+        const listener = (...args) => event.execute(...args, client);
+
         if (event.once) {
-            client.once(event.name, (...args) => event.execute(...args, client));
+            client.once(event.name, listener);
         } else {
-            client.on(event.name, (...args) => event.execute(...args, client));
+            client.on(event.name, listener);
         }
     }
 };

@@ -1,7 +1,11 @@
+const { Events } = require('discord.js');
+const statusPanel = require('../services/statusPanel');
+
 module.exports = {
-    name: 'ready',
+    name: Events.ClientReady,
     once: true,
-    execute(client) {
-        console.log(`Voxy Networking Bot online como ${client.user.tag}`);
+    execute(readyClient, client) {
+        console.log(`${client.config.branding.name} Bot online como ${readyClient.user.tag}`);
+        statusPanel.start(client);
     },
 };

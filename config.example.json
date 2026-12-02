@@ -1,0 +1,38 @@
+{
+  "branding": {
+    "name": "Voxy Networking",
+    "color": "#8A2BE1",
+    "colorSecondary": "#4C0082",
+    "images": {
+      "logo": "",
+      "welcomeBanner": "",
+      "rulesBanner": "",
+      "ticketBanner": ""
+    }
+  },
+  "channels": {
+    "welcome": "1492555700650508451",
+    "rules": "1492555412883505274",
+    "status": "1492555735840591954",
+    "transcripts": "1492620691684462773"
+  },
+  "roles": {
+    "rules": "",
+    "ticketPing": "1492533709151146080",
+    "staff": [
+      "1492527985935257782",
+      "1492533143524085871",
+      "1492533656768479242",
+      "1492533709151146080"
+    ]
+  },
+  "tickets": {
+    "categoryId": "1492606625997918299"
+  },
+  "status": {
+    "intervalSeconds": 60,
+    "servers": [
+      { "name": "Skyblock", "host": "play.example.com", "port": 25565 }
+    ]
+  }
+}

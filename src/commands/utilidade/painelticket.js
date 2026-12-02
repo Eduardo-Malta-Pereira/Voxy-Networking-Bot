@@ -1,4 +1,20 @@
-const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder, PermissionFlagsBits } = require('discord.js');
+const { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder, PermissionFlagsBits, MessageFlags } = require('discord.js');
+const { createEmbed, applyImages } = require('../../utils/branding');
+
+const PANEL_DESCRIPTION = [
+    'Selecione o departamento adequado abaixo para abrir seu ticket.',
+    'Select the appropriate department below to open your ticket.',
+    '',
+    '**⏰ Horário de Atendimento | Business Hours:**',
+    '> Segunda a Sexta / Monday to Friday',
+    '> `09:00 - 12:00` | `14:00 - 18:00` (BRT)',
+    '*Tickets abertos aos sábados, domingos e feriados poderão ser respondidos, mas sem garantia de prazo.*',
+    '*Tickets opened on weekends and holidays may be answered, but with no time guarantee.*',
+    '',
+    '**⚠️ Escopo de Suporte | Support Scope:**',
+    '> Oferecemos suporte apenas para contas **Originais (Premium)** ou contas **Piratas (Cracked) com VIP ativo**.',
+    '> *We only provide support for Premium (Original) accounts or Cracked accounts with an active VIP.*'
+].join('\n');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -7,13 +23,11 @@ module.exports = {
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
 
     async execute(interaction, client) {
-        const embed = new EmbedBuilder()
+        const embed = createEmbed(client, { guild: interaction.guild })
             .setTitle('🎫 Central de Atendimento | Support Center')
-            .setColor('#8A2BE1')
-            .setDescription('Selecione o departamento adequado abaixo para abrir seu ticket.\nSelect the appropriate department below to open your ticket.\n\n**⏰ Horário de Atendimento | Business Hours:**\n> Segunda a Sexta / Monday to Friday\n> `09:00 - 12:00` | `14:00 - 18:00` (BRT)\n*Tickets abertos aos sábados, domingos e feriados poderão ser respondidos, mas sem garantia de prazo.*\n*Tickets opened on weekends and holidays may be answered, but with no time guarantee.*\n\n**⚠️ Escopo de Suporte | Support Scope:**\n> Oferecemos suporte apenas para contas **Originais (Premium)** ou contas **Piratas (Cracked) com VIP ativo**.\n> *We only provide support for Premium (Original) accounts or Cracked accounts with an active VIP.*')
-            .setThumbnail('https://media.discordapp.net/attachments/1492581733386948618/1492640249577341099/voxy_networking_logo_02.png?ex=69dc110f&is=69dabf8f&hm=743a750f3c7e3e923bb24d1b12b2bb426c2ce9210c35fbb6622d667d834b5099&=&format=webp&quality=lossless&width=856&height=856')
-            .setImage('https://media.discordapp.net/attachments/1492581733386948618/1492640265851244584/voxy_networking_banner_04.png?ex=69dc1113&is=69dabf93&hm=c3c3e99bd0880c92b2ac28db27bd0c55279412925e22cfa531b7b7889d209d6d&=&format=webp&quality=lossless')
-            .setFooter({ text: 'Voxy Networking', iconURL: interaction.guild.iconURL() });
+            .setDescription(PANEL_DESCRIPTION);
+
+        applyImages(embed, client, { thumbnail: 'logo', image: 'ticketBanner' });
 
         const select = new StringSelectMenuBuilder()
             .setCustomId('selecionar_departamento_ticket')
@@ -41,9 +55,10 @@ module.exports = {
                     .setEmoji('⚖️')
             );
 
-        const row = new ActionRowBuilder().addComponents(select);
-
-        await interaction.reply({ content: 'Painel enviado com sucesso!', ephemeral: true });
-        await interaction.channel.send({ embeds: [embed], components: [row] });
+        await interaction.reply({ content: 'Painel enviado com sucesso!', flags: MessageFlags.Ephemeral });
+        await interaction.channel.send({
+            embeds: [embed],
+            components: [new ActionRowBuilder().addComponents(select)]
+        });
     }
 };
